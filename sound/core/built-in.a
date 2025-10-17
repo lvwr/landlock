@@ -1,0 +1,71 @@
+!<thin>
+//                                              432       `
+sound.o/
+init.o/
+memory.o/
+control.o/
+misc.o/
+device.o/
+info.o/
+isadma.o/
+vmaster.o/
+ctljack.o/
+jack.o/
+hwdep.o/
+timer.o/
+hrtimer.o/
+pcm.o/
+pcm_native.o/
+pcm_lib.o/
+pcm_misc.o/
+pcm_memory.o/
+memalloc.o/
+pcm_timer.o/
+seq_device.o/
+seq/seq.o/
+seq/seq_lock.o/
+seq/seq_clientmgr.o/
+seq/seq_memory.o/
+seq/seq_queue.o/
+seq/seq_fifo.o/
+seq/seq_prioq.o/
+seq/seq_timer.o/
+seq/seq_system.o/
+seq/seq_ports.o/
+seq/seq_info.o/
+seq/seq_dummy.o/
+
+/0              0           0     0     644     14464     `
+/9              0           0     0     644     35912     `
+/17             0           0     0     644     4352      `
+/27             0           0     0     644     57352     `
+/38             0           0     0     644     6808      `
+/46             0           0     0     644     7312      `
+/56             0           0     0     644     23552     `
+/64             0           0     0     644     5000      `
+/74             0           0     0     644     12360     `
+/85             0           0     0     644     3296      `
+/96             0           0     0     644     9888      `
+/104            0           0     0     644     18384     `
+/113            0           0     0     644     55560     `
+/122            0           0     0     644     7640      `
+/133            0           0     0     644     32256     `
+/140            0           0     0     644     94296     `
+/154            0           0     0     644     45984     `
+/165            0           0     0     644     11072     `
+/177            0           0     0     644     13912     `
+/191            0           0     0     644     28552     `
+/203            0           0     0     644     4952      `
+/216            0           0     0     644     13424     `
+/230            0           0     0     644     8496      `
+/241            0           0     0     644     2680      `
+/257            0           0     0     644     55040     `
+/278            0           0     0     644     14976     `
+/296            0           0     0     644     18824     `
+/313            0           0     0     644     7944      `
+/329            0           0     0     644     6616      `
+/346            0           0     0     644     13784     `
+/363            0           0     0     644     5712      `
+/381            0           0     0     644     15152     `
+/398            0           0     0     644     3328      `
+/414            0           0     0     644     7528      `

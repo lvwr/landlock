@@ -1,0 +1,36 @@
+!<thin>
+//                                              242       `
+buffered_read.o/
+buffered_write.o/
+direct_read.o/
+direct_write.o/
+iterator.o/
+locking.o/
+main.o/
+misc.o/
+objects.o/
+read_collect.o/
+read_pgpriv2.o/
+read_retry.o/
+read_single.o/
+rolling_buffer.o/
+write_collect.o/
+write_issue.o/
+write_retry.o/
+/0              0           0     0     644     20112     `
+/17             0           0     0     644     18080     `
+/35             0           0     0     644     8288      `
+/50             0           0     0     644     7168      `
+/66             0           0     0     644     6856      `
+/78             0           0     0     644     5864      `
+/89            /0           0     0     644     141568    `
+/97            /0           0     0     644     8680      `
+/105            0           0     0     644     12792     `
+/116            0           0     0     644     28400     `
+/132            0           0     0     644     7848      `
+/148            0           0     0     644     9256      `
+/162            0           0     0     644     7336      `
+/177            0           0     0     644     10352     `
+/195            0           0     0     644     20568     `
+/212            0           0     0     644     26024     `
+/227            0           0     0     644     7336      `

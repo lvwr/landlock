@@ -1,0 +1,235 @@
+From e2a9d94f75697232bcf379b66014f5c14e95a46e Mon Sep 17 00:00:00 2001
+From: Joao Moreira <joaomoreira@microsoft.com>
+Date: Fri, 17 Oct 2025 20:46:05 +0000
+Subject: [PATCH] [WIP] Permissive mode
+
+Implement permissive mode through specific flags passed in the
+landlock_create_ruleset syscall. This sets and attribute within
+the ruleset struct, which is then checked on every hook function
+prior to returning error messages. If permissive is enabled, a
+ruleset violation prints a log message and returns 0.
+
+TODO:
+- Not all hooks are covered yet.
+- Tested only for fs scope with a tiny toy application.
+
+Signed-off-by: Joao Moreira <joaomoreira@microsoft.com>
+---
+ Makefile                      |  2 +-
+ include/uapi/linux/landlock.h |  1 +
+ security/landlock/fs.c        | 11 ++++++-----
+ security/landlock/ruleset.c   | 10 +++++++++-
+ security/landlock/ruleset.h   | 23 ++++++++++++++++++++++-
+ security/landlock/syscalls.c  | 11 +++++++++--
+ 6 files changed, 48 insertions(+), 10 deletions(-)
+
+diff --git a/Makefile b/Makefile
+index 89628e354ca7b..fc91b716ddeee 100644
+--- a/Makefile
++++ b/Makefile
+@@ -2,7 +2,7 @@
+ VERSION = 6
+ PATCHLEVEL = 14
+ SUBLEVEL = 0
+-EXTRAVERSION = -rc2
++EXTRAVERSION = -rc2-landlock
+ NAME = Baby Opossum Posse
+ 
+ # *DOCUMENTATION*
+diff --git a/include/uapi/linux/landlock.h b/include/uapi/linux/landlock.h
+index 33745642f7875..ed8f90cc4d53d 100644
+--- a/include/uapi/linux/landlock.h
++++ b/include/uapi/linux/landlock.h
+@@ -60,6 +60,7 @@ struct landlock_ruleset_attr {
+  */
+ /* clang-format off */
+ #define LANDLOCK_CREATE_RULESET_VERSION			(1U << 0)
++#define LANDLOCK_PERMISSIVE_MODE			(1U << 1)
+ /* clang-format on */
+ 
+ /**
+diff --git a/security/landlock/fs.c b/security/landlock/fs.c
+index 71b9dc331aae8..738dab1facc8d 100644
+--- a/security/landlock/fs.c
++++ b/security/landlock/fs.c
+@@ -938,7 +938,7 @@ static int current_check_access_path(const struct path *const path,
+ 				       NULL, 0, NULL, NULL))
+ 		return 0;
+ 
+-	return -EACCES;
++	return permissive_verify(dom, -EACCES);
+ }
+ 
+ static __attribute_const__ access_mask_t get_mode_access(const umode_t mode)
+@@ -1370,6 +1370,7 @@ static int hook_sb_umount(struct vfsmount *const mnt, const int flags)
+ 
+ static int hook_sb_remount(struct super_block *const sb, void *const mnt_opts)
+ {
++
+ 	if (!get_current_fs_domain())
+ 		return 0;
+ 	return -EPERM;
+@@ -1562,7 +1563,7 @@ static int hook_file_open(struct file *const file)
+ 	if ((open_access_request & allowed_access) == open_access_request)
+ 		return 0;
+ 
+-	return -EACCES;
++	return permissive_verify(dom, -EACCES);
+ }
+ 
+ static int hook_file_truncate(struct file *const file)
+@@ -1579,7 +1580,7 @@ static int hook_file_truncate(struct file *const file)
+ 	 */
+ 	if (landlock_file(file)->allowed_access & LANDLOCK_ACCESS_FS_TRUNCATE)
+ 		return 0;
+-	return -EACCES;
++	return permissive_verify(landlock_file(file)->fown_domain, -EACCES);
+ }
+ 
+ static int hook_file_ioctl(struct file *file, unsigned int cmd,
+@@ -1602,7 +1603,7 @@ static int hook_file_ioctl(struct file *file, unsigned int cmd,
+ 	if (is_masked_device_ioctl(cmd))
+ 		return 0;
+ 
+-	return -EACCES;
++	return permissive_verify(landlock_file(file)->fown_domain, -EACCES);
+ }
+ 
+ static int hook_file_ioctl_compat(struct file *file, unsigned int cmd,
+@@ -1625,7 +1626,7 @@ static int hook_file_ioctl_compat(struct file *file, unsigned int cmd,
+ 	if (is_masked_device_ioctl_compat(cmd))
+ 		return 0;
+ 
+-	return -EACCES;
++	return permissive_verify(landlock_file(file)->fown_domain, -EACCES);
+ }
+ 
+ static void hook_file_set_fowner(struct file *file)
+diff --git a/security/landlock/ruleset.c b/security/landlock/ruleset.c
+index 241ce44375b6a..0a60e28a4816c 100644
+--- a/security/landlock/ruleset.c
++++ b/security/landlock/ruleset.c
+@@ -50,13 +50,17 @@ static struct landlock_ruleset *create_ruleset(const u32 num_layers)
+ 	 * num_rules = 0
+ 	 * access_masks[] = 0
+ 	 */
++
++	new_ruleset->permissive = false;
++
+ 	return new_ruleset;
+ }
+ 
+ struct landlock_ruleset *
+ landlock_create_ruleset(const access_mask_t fs_access_mask,
+ 			const access_mask_t net_access_mask,
+-			const access_mask_t scope_mask)
++			const access_mask_t scope_mask,
++			const bool permissive)
+ {
+ 	struct landlock_ruleset *new_ruleset;
+ 
+@@ -72,6 +76,8 @@ landlock_create_ruleset(const access_mask_t fs_access_mask,
+ 		landlock_add_net_access_mask(new_ruleset, net_access_mask, 0);
+ 	if (scope_mask)
+ 		landlock_add_scope_mask(new_ruleset, scope_mask, 0);
++	if (permissive)
++		new_ruleset->permissive = true;
+ 	return new_ruleset;
+ }
+ 
+@@ -390,6 +396,8 @@ static int merge_ruleset(struct landlock_ruleset *const dst,
+ 	dst->access_masks[dst->num_layers - 1] =
+ 		landlock_upgrade_handled_access_masks(src->access_masks[0]);
+ 
++	dst->permissive = src->permissive;
++
+ 	/* Merges the @src inode tree. */
+ 	err = merge_tree(dst, src, LANDLOCK_KEY_INODE);
+ 	if (err)
+diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
+index 52f4f0af6ab07..0becd7f5c333a 100644
+--- a/security/landlock/ruleset.h
++++ b/security/landlock/ruleset.h
+@@ -149,6 +149,12 @@ struct landlock_ruleset {
+ 	struct rb_root root_net_port;
+ #endif /* IS_ENABLED(CONFIG_INET) */
+ 
++	/**
++	 * @permissive: Flags if the ruleset should enforce the policy or
++	 * only log violations.
++	 */
++	bool permissive;
++
+ 	/**
+ 	 * @hierarchy: Enables hierarchy identification even when a parent
+ 	 * domain vanishes.  This is needed for the ptrace protection.
+@@ -206,7 +212,8 @@ struct landlock_ruleset {
+ struct landlock_ruleset *
+ landlock_create_ruleset(const access_mask_t access_mask_fs,
+ 			const access_mask_t access_mask_net,
+-			const access_mask_t scope_mask);
++			const access_mask_t scope_mask,
++			const bool permissive);
+ 
+ void landlock_put_ruleset(struct landlock_ruleset *const ruleset);
+ void landlock_put_ruleset_deferred(struct landlock_ruleset *const ruleset);
+@@ -345,6 +352,20 @@ landlock_get_scope_mask(const struct landlock_ruleset *const ruleset,
+ 	return ruleset->access_masks[layer_level].scope;
+ }
+ 
++static inline int
++permissive_verify(const struct landlock_ruleset *const ruleset,
++		  int err)
++{
++	if (ruleset->permissive) {
++		pr_info("LANDLOCK Permissive mode return: %d\n", err);
++		return 0;
++	}
++	else {
++		return err;
++	}
++
++}
++
+ bool landlock_unmask_layers(const struct landlock_rule *const rule,
+ 			    const access_mask_t access_request,
+ 			    layer_mask_t (*const layer_masks)[],
+diff --git a/security/landlock/syscalls.c b/security/landlock/syscalls.c
+index a9760d252fc2d..ea53685d50ce0 100644
+--- a/security/landlock/syscalls.c
++++ b/security/landlock/syscalls.c
+@@ -184,6 +184,7 @@ SYSCALL_DEFINE3(landlock_create_ruleset,
+ 	struct landlock_ruleset_attr ruleset_attr;
+ 	struct landlock_ruleset *ruleset;
+ 	int err, ruleset_fd;
++	bool permissive = false;
+ 
+ 	/* Build-time checks. */
+ 	build_check_abi();
+@@ -195,7 +196,12 @@ SYSCALL_DEFINE3(landlock_create_ruleset,
+ 		if ((flags == LANDLOCK_CREATE_RULESET_VERSION) && !attr &&
+ 		    !size)
+ 			return LANDLOCK_ABI_VERSION;
+-		return -EINVAL;
++		else if (flags == LANDLOCK_PERMISSIVE_MODE) {
++			pr_info("Permissive mode enabled\n");
++			permissive = true;
++		}
++		else
++			return -EINVAL;
+ 	}
+ 
+ 	/* Copies raw user space buffer. */
+@@ -223,7 +229,8 @@ SYSCALL_DEFINE3(landlock_create_ruleset,
+ 	/* Checks arguments and transforms to kernel struct. */
+ 	ruleset = landlock_create_ruleset(ruleset_attr.handled_access_fs,
+ 					  ruleset_attr.handled_access_net,
+-					  ruleset_attr.scoped);
++					  ruleset_attr.scoped,
++					  permissive);
+ 	if (IS_ERR(ruleset))
+ 		return PTR_ERR(ruleset);
+ 
+-- 
+2.51.0
+

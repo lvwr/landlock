@@ -1,0 +1,31 @@
+!<thin>
+//                                              194       `
+mem.o/
+random.o/
+misc.o/
+virtio_console.o/
+hpet.o/
+nvram.o/
+hw_random/core.o/
+hw_random/via-rng.o/
+agp/backend.o/
+agp/generic.o/
+agp/isoch.o/
+agp/amd64-agp.o/
+agp/intel-agp.o/
+agp/intel-gtt.o/
+
+/0              0           0     0     644     18880     `
+/7              0           0     0     644     52192     `
+/17             0           0     0     644     10968     `
+/25             0           0     0     644     50960     `
+/43             0           0     0     644     18112     `
+/51             0           0     0     644     18008     `
+/60             0           0     0     644     27448     `
+/78             0           0     0     644     7056      `
+/99             0           0     0     644     13496     `
+/114            0           0     0     644     34784     `
+/129            0           0     0     644     6512      `
+/142            0           0     0     644     22256     `
+/159            0           0     0     644     32128     `
+/176            0           0     0     644     36160     `

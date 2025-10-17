@@ -1,0 +1,21 @@
+!<thin>
+//                                              126       `
+hda_bind.o/
+hda_codec.o/
+hda_jack.o/
+hda_auto_parser.o/
+hda_sysfs.o/
+hda_controller.o/
+hda_proc.o/
+hda_hwdep.o/
+hda_intel.o/
+
+/0              0           0     0     644     9464      `
+/12             0           0     0     644     99000     `
+/25             0           0     0     644     18928     `
+/37             0           0     0     644     20432     `
+/56             0           0     0     644     9312      `
+/69             0           0     0     644     48568     `
+/87             0           0     0     644     27752     `
+/99             0           0     0     644     3472      `
+/112            0           0     0     644     68520     `

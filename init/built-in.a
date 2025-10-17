@@ -1,0 +1,17 @@
+!<thin>
+//                                              92        `
+main.o/
+version.o/
+do_mounts.o/
+do_mounts_initrd.o/
+initramfs.o/
+calibrate.o/
+init_task.o/
+
+/0              0           0     0     644     64144     `
+/8              0           0     0     644     4080      `
+/19             0           0     0     644     18048     `
+/32             0           0     0     644     5520      `
+/52             0           0     0     644     28040     `
+/65             0           0     0     644     8328      `
+/78             0           0     0     644     14176     `

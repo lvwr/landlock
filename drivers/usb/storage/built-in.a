@@ -1,0 +1,18 @@
+!<thin>
+//                                              102       `
+scsiglue.o/
+protocol.o/
+transport.o/
+usb.o/
+initializers.o/
+sierra_ms.o/
+option_ms.o/
+usual-tables.o/
+/0              0           0     0     644     15496     `
+/12             0           0     0     644     4784      `
+/24             0           0     0     644     18784     `
+/37             0           0     0     644     58800     `
+/44             0           0     0     644     2520      `
+/60             0           0     0     644     4384      `
+/73             0           0     0     644     3312      `
+/86             0           0     0     644     12312     `

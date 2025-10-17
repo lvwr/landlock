@@ -1,0 +1,77 @@
+!<thin>
+//                                              572       `
+clnt.o/
+xprt.o/
+socklib.o/
+xprtsock.o/
+sched.o/
+auth.o/
+auth_null.o/
+auth_tls.o/
+auth_unix.o/
+svc.o/
+svcsock.o/
+svcauth.o/
+svcauth_unix.o/
+addr.o/
+rpcb_clnt.o/
+timer.o/
+xdr.o/
+sunrpc_syms.o/
+cache.o/
+rpc_pipe.o/
+sysfs.o/
+svc_xprt.o/
+xprtmultipath.o/
+stats.o/
+sysctl.o/
+auth_gss/auth_gss.o/
+auth_gss/gss_mech_switch.o/
+auth_gss/svcauth_gss.o/
+auth_gss/gss_rpc_upcall.o/
+auth_gss/gss_rpc_xdr.o/
+auth_gss/trace.o/
+auth_gss/gss_krb5_mech.o/
+auth_gss/gss_krb5_seal.o/
+auth_gss/gss_krb5_unseal.o/
+auth_gss/gss_krb5_wrap.o/
+auth_gss/gss_krb5_crypto.o/
+auth_gss/gss_krb5_keys.o/
+
+/0              0           0     0     644     93128     `
+/8              0           0     0     644     61704     `
+/16             0           0     0     644     6304      `
+/27             0           0     0     644     77584     `
+/39             0           0     0     644     504024    `
+/48             0           0     0     644     25328     `
+/56             0           0     0     644     5672      `
+/69             0           0     0     644     7832      `
+/81             0           0     0     644     8360      `
+/94             0           0     0     644     39592     `
+/101            0           0     0     644     45072     `
+/112            0           0     0     644     9776      `
+/123            0           0     0     644     31560     `
+/139            0           0     0     644     6312      `
+/147            0           0     0     644     21688     `
+/160            0           0     0     644     2960      `
+/169            0           0     0     644     51928     `
+/176            0           0     0     644     7496      `
+/191            0           0     0     644     56032     `
+/200            0           0     0     644     46120     `
+/212            0           0     0     644     20080     `
+/221            0           0     0     644     47816     `
+/233            0           0     0     644     14672     `
+/250            0           0     0     644     13024     `
+/259            0           0     0     644     2056      `
+/269            0           0     0     644     62352     `
+/290            0           0     0     644     13768     `
+/318            0           0     0     644     54016     `
+/342            0           0     0     644     10216     `
+/369            0           0     0     644     9328      `
+/393            0           0     0     644     122816    `
+/411            0           0     0     644     8128      `
+/437            0           0     0     644     1960      `
+/463            0           0     0     644     1968      `
+/491            0           0     0     644     4488      `
+/517            0           0     0     644     16440     `
+/545            0           0     0     644     6552      `

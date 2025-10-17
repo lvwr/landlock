@@ -1,0 +1,22 @@
+!<thin>
+//                                              128       `
+cs.o/
+socket_sysfs.o/
+cardbus.o/
+ds.o/
+pcmcia_resource.o/
+cistpl.o/
+pcmcia_cis.o/
+rsrc_mgr.o/
+rsrc_nonstatic.o/
+yenta_socket.o/
+/0              0           0     0     644     31976     `
+/6              0           0     0     644     9384      `
+/22             0           0     0     644     3592      `
+/33             0           0     0     644     38688     `
+/39             0           0     0     644     17128     `
+/58             0           0     0     644     21952     `
+/68             0           0     0     644     9096      `
+/82             0           0     0     644     3352      `
+/94             0           0     0     644     20984     `
+/112            0           0     0     644     49480     `

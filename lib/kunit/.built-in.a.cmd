@@ -1,0 +1,1 @@
+savedcmd_lib/kunit/built-in.a := rm -f lib/kunit/built-in.a;  printf "lib/kunit/%s " test.o resource.o user_alloc.o static_stub.o string-stream.o assert.o try-catch.o executor.o attributes.o device.o platform.o hooks.o | xargs ar cDPrST lib/kunit/built-in.a

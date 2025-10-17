@@ -1,0 +1,26 @@
+!<thin>
+//                                              146       `
+test.o/
+resource.o/
+user_alloc.o/
+static_stub.o/
+string-stream.o/
+assert.o/
+try-catch.o/
+executor.o/
+attributes.o/
+device.o/
+platform.o/
+hooks.o/
+/0              0           0     0     644     31168     `
+/8              0           0     0     644     9248      `
+/20             0           0     0     644     4128      `
+/34             0           0     0     644     8608      `
+/49             0           0     0     644     7008      `
+/66             0           0     0     644     10312     `
+/76             0           0     0     644     5256      `
+/89             0           0     0     644     14424     `
+/101            0           0     0     644     12232     `
+/115            0           0     0     644     7840      `
+/125            0           0     0     644     8184      `
+/137            0           0     0     644     1648      `

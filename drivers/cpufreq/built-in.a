@@ -1,0 +1,24 @@
+!<thin>
+//                                              204       `
+cpufreq.o/
+freq_table.o/
+cpufreq_performance.o/
+cpufreq_userspace.o/
+cpufreq_ondemand.o/
+cpufreq_governor.o/
+cpufreq_governor_attr_set.o/
+acpi-cpufreq.o/
+amd-pstate.o/
+amd-pstate-trace.o/
+intel_pstate.o/
+/0              0           0     0     644     86744     `
+/11             0           0     0     644     9408      `
+/25             0           0     0     644     4296      `
+/48             0           0     0     644     7880      `
+/69             0           0     0     644     19016     `
+/89             0           0     0     644     14568     `
+/109            0           0     0     644     4648      `
+/138            0           0     0     644     27280     `
+/154            0           0     0     644     56896     `
+/168            0           0     0     644     13552     `
+/188            0           0     0     644     87368     `

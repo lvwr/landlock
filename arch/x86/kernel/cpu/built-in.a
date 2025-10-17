@@ -1,0 +1,88 @@
+!<thin>
+//                                              550       `
+cacheinfo.o/
+scattered.o/
+topology_common.o/
+topology_ext.o/
+topology_amd.o/
+common.o/
+rdrand.o/
+match.o/
+bugs.o/
+aperfmperf.o/
+cpuid-deps.o/
+umwait.o/
+capflags.o/
+powerflags.o/
+topology.o/
+proc.o/
+feat_ctl.o/
+intel.o/
+tsx.o/
+intel_epb.o/
+amd.o/
+hygon.o/
+centaur.o/
+zhaoxin.o/
+mce/core.o/
+mce/severity.o/
+mce/genpool.o/
+mce/intel.o/
+mce/amd.o/
+mce/threshold.o/
+mtrr/mtrr.o/
+mtrr/if.o/
+mtrr/generic.o/
+mtrr/cleanup.o/
+microcode/core.o/
+microcode/intel.o/
+microcode/amd.o/
+perfctr-watchdog.o/
+vmware.o/
+hypervisor.o/
+mshyperv.o/
+debugfs.o/
+bus_lock.o/
+/0              0           0     0     644     25728     `
+/13             0           0     0     644     2304      `
+/26             0           0     0     644     8752      `
+/45             0           0     0     644     4088      `
+/61             0           0     0     644     5552      `
+/77             0           0     0     644     70208     `
+/87             0           0     0     644     1792      `
+/97             0           0     0     644     2688      `
+/106            0           0     0     644     87120     `
+/114            0           0     0     644     18592     `
+/128            0           0     0     644     4120      `
+/142            0           0     0     644     9112      `
+/152            0           0     0     644     19880     `
+/164            0           0     0     644     1872      `
+/178            0           0     0     644     51696     `
+/190            0           0     0     644     7200      `
+/198            0           0     0     644     6104      `
+/210            0           0     0     644     20616     `
+/219            0           0     0     644     10792     `
+/226            0           0     0     644     9208      `
+/239            0           0     0     644     29280     `
+/246            0           0     0     644     9184      `
+/255            0           0     0     644     4824      `
+/266            0           0     0     644     4792      `
+/277            0           0     0     644     89856     `
+/289            0           0     0     644     11208     `
+/305            0           0     0     644     5632      `
+/320            0           0     0     644     19856     `
+/333            0           0     0     644     37840     `
+/344            0           0     0     644     11528     `
+/361            0           0     0     644     17264     `
+/374            0           0     0     644     10688     `
+/385            0           0     0     644     49000     `
+/401            0           0     0     644     19632     `
+/417            0           0     0     644     12832     `
+/435            0           0     0     644     19224     `
+/454            0           0     0     644     20088     `
+/471            0           0     0     644     4640      `
+/491            0           0     0     644     18296     `
+/501            0           0     0     644     3680      `
+/515            0           0     0     644     11880     `
+/527            0           0     0     644     8408      `
+/538            0           0     0     644     18904     `

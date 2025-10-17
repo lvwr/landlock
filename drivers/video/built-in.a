@@ -1,0 +1,17 @@
+!<thin>
+//                                              106       `
+aperture.o/
+cmdline.o/
+nomodeset.o/
+hdmi.o/
+console/dummycon.o/
+console/vgacon.o/
+backlight/backlight.o/
+
+/0              0           0     0     644     7112      `
+/12             0           0     0     644     3864      `
+/23             0           0     0     644     3112      `
+/36             0           0     0     644     32888     `
+/44             0           0     0     644     4968      `
+/64             0           0     0     644     49848     `
+/82             0           0     0     644     22048     `

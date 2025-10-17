@@ -1,0 +1,28 @@
+!<thin>
+//                                              192       `
+eeprom/eeprom_93cx6.o/
+mei/init.o/
+mei/hbm.o/
+mei/interrupt.o/
+mei/client.o/
+mei/main.o/
+mei/dma-ring.o/
+mei/bus.o/
+mei/bus-fixup.o/
+mei/debugfs.o/
+mei/mei-trace.o/
+mei/pci-me.o/
+mei/hw-me.o/
+/0              0           0     0     644     8920      `
+/23             0           0     0     644     14936     `
+/35             0           0     0     644     25408     `
+/46             0           0     0     644     12320     `
+/63             0           0     0     644     48128     `
+/77             0           0     0     644     28904     `
+/89             0           0     0     644     5168      `
+/105            0           0     0     644     37792     `
+/116            0           0     0     644     12640     `
+/133            0           0     0     644     10048     `
+/148            0           0     0     644     20488     `
+/165            0           0     0     644     16984     `
+/179            0           0     0     644     56232     `

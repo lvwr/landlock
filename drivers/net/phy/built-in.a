@@ -1,0 +1,33 @@
+!<thin>
+//                                              218       `
+mdio-boardinfo.o/
+stubs.o/
+mdio_devres.o/
+phy.o/
+phy-c45.o/
+phy-core.o/
+phy_device.o/
+linkmode.o/
+phy_link_topology.o/
+mdio_bus.o/
+mdio_device.o/
+swphy.o/
+fixed_phy.o/
+realtek/realtek_main.o/
+realtek/realtek_hwmon.o/
+
+/0              0           0     0     644     3688      `
+/18             0           0     0     644     1432      `
+/27             0           0     0     644     5056      `
+/42             0           0     0     644     46360     `
+/49             0           0     0     644     29736     `
+/60             0           0     0     644     28976     `
+/72             0           0     0     644     88640     `
+/86             0           0     0     644     2640      `
+/98             0           0     0     644     3632      `
+/119            0           0     0     644     77176     `
+/131            0           0     0     644     9304      `
+/146            0           0     0     644     4232      `
+/155            0           0     0     644     13216     `
+/168            0           0     0     644     52944     `
+/192            0           0     0     644     2800      `

@@ -1,0 +1,23 @@
+!<thin>
+//                                              184       `
+thermal_core.o/
+thermal_sysfs.o/
+thermal_trip.o/
+thermal_helpers.o/
+thermal_thresholds.o/
+thermal_netlink.o/
+thermal_hwmon.o/
+gov_step_wise.o/
+intel/intel_tcc.o/
+intel/therm_throt.o/
+
+/0              0           0     0     644     65360     `
+/16             0           0     0     644     23192     `
+/33             0           0     0     644     4784      `
+/49             0           0     0     644     6952      `
+/68             0           0     0     644     5248      `
+/90             0           0     0     644     34328     `
+/109            0           0     0     644     9408      `
+/126            0           0     0     644     4368      `
+/143            0           0     0     644     11312     `
+/162            0           0     0     644     30544     `

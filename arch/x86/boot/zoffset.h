@@ -1,0 +1,14 @@
+#define ZO__data 0x0000000000ed6000
+#define ZO__edata 0x0000000000ed6400
+#define ZO__ehead 0x00000000000002c4
+#define ZO__end 0x0000000000f10000
+#define ZO__text 0x0000000000ec5880
+#define ZO_efi32_pe_entry 0x0000000000ecc990
+#define ZO_efi32_stub_entry 0x0000000000ecc880
+#define ZO_efi64_stub_entry 0x0000000000ecca80
+#define ZO_efi_pe_entry 0x0000000000ece487
+#define ZO_input_data 0x00000000000002c4
+#define ZO_kernel_info 0x0000000000ed3fb8
+#define ZO_startup_32 0x0000000000000000
+#define ZO_z_input_len 0x0000000000ec55b0
+#define ZO_z_output_len 0x0000000002f4c9b0

@@ -1,0 +1,1 @@
+cmd_/home/lvwr/repos/linux/tools/objtool/arch/x86/objtool-in.o :=  ld -r -o /home/lvwr/repos/linux/tools/objtool/arch/x86/objtool-in.o  /home/lvwr/repos/linux/tools/objtool/arch/x86/special.o /home/lvwr/repos/linux/tools/objtool/arch/x86/decode.o /home/lvwr/repos/linux/tools/objtool/arch/x86/orc.o

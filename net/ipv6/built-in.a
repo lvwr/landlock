@@ -1,0 +1,110 @@
+!<thin>
+//                                              754       `
+af_inet6.o/
+anycast.o/
+ip6_output.o/
+ip6_input.o/
+addrconf.o/
+addrlabel.o/
+route.o/
+ip6_fib.o/
+ipv6_sockglue.o/
+ndisc.o/
+udp.o/
+udplite.o/
+raw.o/
+icmp.o/
+mcast.o/
+reassembly.o/
+tcp_ipv6.o/
+ping.o/
+exthdrs.o/
+datagram.o/
+ip6_flowlabel.o/
+inet6_connection_sock.o/
+udp_offload.o/
+seg6.o/
+fib6_notifier.o/
+rpl.o/
+ioam6.o/
+sysctl_net_ipv6.o/
+xfrm6_policy.o/
+xfrm6_state.o/
+xfrm6_input.o/
+xfrm6_output.o/
+xfrm6_protocol.o/
+netfilter.o/
+proc.o/
+syncookies.o/
+calipso.o/
+ah6.o/
+esp6.o/
+netfilter/nf_defrag_ipv6_hooks.o/
+netfilter/nf_conntrack_reasm.o/
+netfilter/ip6t_ipv6header.o/
+sit.o/
+addrconf_core.o/
+exthdrs_core.o/
+ip6_checksum.o/
+ip6_icmp.o/
+output_core.o/
+protocol.o/
+ip6_offload.o/
+tcpv6_offload.o/
+exthdrs_offload.o/
+inet6_hashtables.o/
+mcast_snoop.o/
+/0              0           0     0     644     37440     `
+/12             0           0     0     644     18688     `
+/23             0           0     0     644     47032     `
+/37             0           0     0     644     14128     `
+/50             0           0     0     644     146968    `
+/62             0           0     0     644     14352     `
+/75             0           0     0     644     138656    `
+/84             0           0     0     644     43984     `
+/95             0           0     0     644     30488     `
+/112            0           0     0     644     48016     `
+/121            0           0     0     644     45880     `
+/128            0           0     0     644     9024      `
+/139            0           0     0     644     30856     `
+/146           /0           0     0     644     24016     `
+/154            0           0     0     644     66648     `
+/163            0           0     0     644     14288     `
+/177            0           0     0     644     55264     `
+/189           /0           0     0     644     12416     `
+/197            0           0     0     644     18168     `
+/208            0           0     0     644     19776     `
+/220            0           0     0     644     20944     `
+/237            0           0     0     644     5928      `
+/262            0           0     0     644     5992      `
+/277           /0           0     0     644     9168      `
+/285            0           0     0     644     3336      `
+/302            0           0     0     644     3264      `
+/309            0           0     0     644     28304     `
+/318            0           0     0     644     9944      `
+/337            0           0     0     644     11320     `
+/353            0           0     0     644     2320      `
+/368            0           0     0     644     9824      `
+/383            0           0     0     644     4976      `
+/399            0           0     0     644     11568     `
+/417            0           0     0     644     8912      `
+/430           /0           0     0     644     15576     `
+/438            0           0     0     644     8120      `
+/452            0           0     0     644     25152     `
+/463            0           0     0     644     16368     `
+/470           /0           0     0     644     26000     `
+/478            0           0     0     644     7304      `
+/512            0           0     0     644     14560     `
+/544            0           0     0     644     4864      `
+/573            0           0     0     644     39064     `
+/580            0           0     0     644     14656     `
+/597            0           0     0     644     5016      `
+/613            0           0     0     644     3448      `
+/629            0           0     0     644     2600      `
+/641            0           0     0     644     6336      `
+/656            0           0     0     644     8344      `
+/668            0           0     0     644     12568     `
+/683            0           0     0     644     5384      `
+/700            0           0     0     644     2184      `
+/719            0           0     0     644     13648     `
+/739            0           0     0     644     4104      `
